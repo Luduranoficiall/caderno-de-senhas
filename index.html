@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Cofre local de senhas, criptografado no próprio navegador com PBKDF2 e AES-GCM.">
+<title>Caderno de Senhas | Luduranoficiall</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header>
+<p class="marca">Luduranoficiall</p>
+<h1>Caderno de Senhas</h1>
+<p>Eu fiz este produto como cofre de verdade, não como caderno bonito: as senhas são criptografadas no seu próprio navegador com PBKDF2 de 600.000 iterações e AES-GCM, e eu não recebo, não guardo e não consigo ler nada do que você salva.</p>
+<p class="preco"><strong>a partir de R$ 67</strong> <span>from US$ 14</span> <span>desde €12</span></p>
+<a class="botao" href="https://wa.me/5512996262600" target="_blank" rel="noopener noreferrer">Falar comigo no WhatsApp</a>
+</header>
+<main id="conteudo">
+<section class="aviso" aria-labelledby="titulo-aviso">
+<h2 id="titulo-aviso">Leia antes de criar o cofre</h2>
+<p><strong>Não existe recuperação de senha.</strong> A senha mestra nunca é salva em lugar nenhum: nem neste aparelho, nem comigo, nem no arquivo exportado. Se você esquecer a senha mestra, ninguém abre o cofre, nem eu. Guarde a senha mestra na memória ou em papel guardado em lugar seguro, nunca junto do aparelho.</p>
+<p>Este cofre é local e simples de propósito. Ele não sincroniza entre aparelhos, não preenche senha sozinho nos sites e não tem aplicativo de celular. Se você precisa de sincronização e preenchimento automático, eu digo com franqueza: avalie um gerenciador estabelecido, inclusive os que têm plano gratuito. O que eu vendo aqui é um cofre local auditável, em pagamento único, sem conta e sem mensalidade.</p>
+<p>A criptografia protege o cofre travado. Ela não protege aparelho com vírus, tela sendo filmada ou cofre aberto na mão de outra pessoa. Por isso o cofre trava sozinho em 5 minutos sem uso e quando a aba sai da tela.</p>
+</section>
+<p id="aviso-sessao" class="ok" aria-live="polite"></p>
+
+<section id="tela-criar" aria-labelledby="titulo-criar">
+<h2 id="titulo-criar">1. Criar o seu cofre</h2>
+<form id="form-criar">
+<label class="larga">Senha mestra, com pelo menos 12 caracteres<input name="mestra" type="password" required minlength="12" autocomplete="new-password"></label>
+<label class="larga">Repita a senha mestra<input name="confere" type="password" required minlength="12" autocomplete="new-password"></label>
+<label class="check larga"><input name="ciente" type="checkbox"> Eu entendi que não existe recuperação: se eu esquecer a senha mestra, o cofre não abre nunca mais.</label>
+<div class="acoes larga"><button type="submit">Criar cofre criptografado</button></div>
+</form>
+<p id="erro-criar" class="erro" role="alert"></p>
+</section>
+
+<section id="tela-abrir" aria-labelledby="titulo-abrir" hidden>
+<h2 id="titulo-abrir">Abrir o cofre</h2>
+<form id="form-abrir">
+<label class="larga">Senha mestra<input name="mestra" type="password" required autocomplete="current-password"></label>
+<div class="acoes larga"><button type="submit">Abrir</button></div>
+</form>
+<p id="erro-abrir" class="erro" role="alert"></p>
+</section>
+
+<section id="tela-cofre" aria-labelledby="titulo-cofre" hidden>
+<h2 id="titulo-cofre">Seu cofre aberto</h2>
+<p id="resumo" aria-live="polite"></p>
+<div class="acoes"><button type="button" id="travar" class="perigo">Travar agora</button></div>
+<h3>Guardar ou editar uma senha</h3>
+<form id="form-entrada">
+<input type="hidden" name="id">
+<label>Serviço<input name="servico" required maxlength="120" autocomplete="off" placeholder="Exemplo: e-mail do trabalho"></label>
+<label>Endereço do site<input name="endereco" maxlength="300" autocomplete="off" placeholder="https://exemplo.com"></label>
+<label>Usuário ou e-mail<input name="usuario" maxlength="200" autocomplete="off"></label>
+<label>Senha<input name="senha" type="password" required maxlength="512" autocomplete="off"></label>
+<label class="larga">Nota, sem código de recuperação de banco<input name="nota" maxlength="400" autocomplete="off"></label>
+<div class="acoes larga"><button type="submit">Salvar no cofre</button><button type="button" id="gerar" class="secundario">Gerar senha forte</button></div>
+</form>
+<p id="erro-entrada" class="erro" role="alert"></p>
+<h3>Senhas guardadas</h3>
+<label>Buscar<input id="busca" type="search" placeholder="Serviço, usuário ou endereço"></label>
+<div id="lista"></div>
+</section>
+
+<section id="tela-arquivo" aria-labelledby="titulo-arquivo">
+<h2 id="titulo-arquivo">Cópia cifrada e aparelho</h2>
+<p>Eu só exporto o cofre cifrado. Não existe botão de CSV, planilha ou impressão de senhas neste produto, porque arquivo em texto puro é exatamente o acidente que um cofre precisa evitar. A página também não imprime o conteúdo do cofre.</p>
+<p>Baixe a cópia cifrada de vez em quando e guarde em outro lugar. Se o navegador limpar os dados ou o aparelho quebrar, é essa cópia, mais a sua senha mestra, que traz o cofre de volta.</p>
+<div class="acoes">
+<button type="button" id="exportar">Baixar cofre cifrado</button>
+<label>Importar cofre cifrado<input id="importar" type="file" accept="application/json,.json"></label>
+<button type="button" id="apagar-cofre" class="perigo">Apagar o cofre deste aparelho</button>
+</div>
+<p>Onde os dados ficam: somente o envelope cifrado, no localStorage deste navegador. Não há conta, servidor, rastreador ou sincronização. A senha mestra existe só na sua cabeça e, por instantes, na memória da página enquanto a chave é derivada.</p>
+</section>
+</main>
+<footer>
+<p>Luduranoficiall. CNPJ MEI 65.222.435/0001-26.</p>
+<p>Eu atendo 100% home office, por texto. <a href="https://wa.me/5512996262600" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>.</p>
+</footer>
+<script src="assets/core.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
